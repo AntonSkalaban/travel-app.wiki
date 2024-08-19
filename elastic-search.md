@@ -1,4 +1,4 @@
-Описание: Компонент ElasticSearch представляет собой функциональный компонент React, который реализует поиск по данным ElasticSearch. 
+Описание: Компонент ElasticSearch представляет собой функциональный компонент React, который реализует поиск по данным ElasticSearch.
 Компонент принимает следующие пропсы: ```initialValue``` - начальное значение
 
 ### Функциональность
@@ -29,32 +29,36 @@ useElasticSearch - это кастомный хук React, который пре
 
 ### Параметры
 
-* searchValue: Строка поиска.
+* ```searchValue```: Строка поиска.
 
 ### Возвращаемое значение
 
 Объект с следующими свойствами:
 
-* loading: Булево значение, показывающее, выполняется ли запрос к ElasticSearch.
-* data: Объект с результатами запроса (если запрос завершен успешно). Объект data содержит поле toursCountries, которое является массивом с результатами поиска по странам.
+* ```loading```: Булево значение, показывающее, выполняется ли запрос к ElasticSearch.
+* ```data```: Объект с результатами запроса (если запрос завершен успешно). Объект data содержит поле toursCountries, которое является массивом с результатами поиска по странам.
 
 ### Внутренняя реализация
 
-1. Использование useDebounce: Хук использует хук useDebounce для задержки запросов к ElasticSearch, что помогает улучшить производительность.
-2. Использование useQuery:  Хук использует хук useQuery из react-query для отправки запроса к ElasticSearch. Запрос использует GraphQL-операцию GET_TOURS_COUNTRIES и передает параметр country, который дебаунсится, чтобы предотвратить слишком частые запросы.
+1. Использование ```useDebounce```: Хук использует хук useDebounce для задержки запросов к ElasticSearch, что помогает улучшить производительность.
+2. Использование ```useQuery```:  Хук использует хук useQuery из react-query для отправки запроса к ElasticSearch. Запрос использует GraphQL-операцию ``GET_TOURS_COUNTRIES``` и передает параметр country, который дебаунсится, чтобы предотвратить слишком частые запросы.
 3. Использование fetchMore: Хук использует fetchMore из useQuery для обновления результатов поиска при изменении searchValue.  Это позволяет добавлять новые результаты, не перезагружая весь список.
 4. Управление состоянием: Хук возвращает объект с состоянием загрузки (loading) и данными (data) для использования в компоненте.
 
 ### Пример использования
-const { loading, data } = useElasticSearch('Paris');
+```
+export const ToureSearch: FC = () => {
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams?.get("q") || "";
 
-if (loading) {
-  // Отобразить индикатор загрузки
-} else {
-  // Использовать результаты data
-  const countries = data?.toursCountries;
-  console.log(countries);
-}
+  return (
+    <section className={styles.search__section}>
+
+      <ElasticSearch initialValue={searchQuery} />
+    </section>
+  );
+};
+```
 ### Дополнительные замечания
 
 * useElasticSearch предполагает наличие установленной библиотеки react-query и GraphQL-операции GET_TOURS_COUNTRIES для запросов к ElasticSearch.
@@ -65,5 +69,5 @@ if (loading) {
 ###  Связь с useElasticSearch
 
 * useElasticSearch  использует  useDebounce  для оптимизации частоты запросов к ElasticSearch. 
-*  useDebounce  управляет запросами к  useQuery  и  fetchMore,  обеспечивая плавную работу  useElasticSearch.
+* useDebounce  управляет запросами к  useQuery  и  fetchMore,  обеспечивая плавную работу  useElasticSearch.
 
